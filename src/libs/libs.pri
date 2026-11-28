@@ -1,4 +1,4 @@
-# {irMain}/libs/libs.pri
+# {circ-main}/src/libs/libs.pri
 #message(____________/src/libs/libs.pri)
 
 RSRCDIR = "../.."

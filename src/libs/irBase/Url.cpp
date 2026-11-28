@@ -5,10 +5,10 @@
 #include <QVariant>
 
 Url::Url(const QString &aUrlStr, QUrl::ParsingMode mode)
-    : mType(Type::$null) { set(aUrlStr, mode); }
-Url::Url(const QString &aUrlStr, const Type aType)
-    : mType(aType) { set(aUrlStr); setType(aType); }
-Url::Url(const QDir &aDir) : mType(Dir) { set(aDir.path()); }
+    : mScheme(Scheme::$null) { set(aUrlStr, mode); }
+Url::Url(const QString &aUrlStr, const Scheme aScheme)
+    : mScheme(aScheme) { set(aUrlStr); }
+Url::Url(const QDir &aDir) : mScheme(Dir) { set(aDir.path()); }
 
 Url &Url::operator =(const QString &aUrlStr)
 {
@@ -18,12 +18,12 @@ Url &Url::operator =(const QString &aUrlStr)
 
 bool Url::isNull() const
 {
-    return mUrl.isEmpty() || isNullType();
+    return mUrl.isEmpty() || isNullScheme();
 }
 
 bool Url::isValid() const
 {
-    return mUrl.isValid() && ! isNullType();
+    return mUrl.isValid() && ! isNullScheme();
 }
 
 bool Url::isLocalFile() const
@@ -31,7 +31,7 @@ bool Url::isLocalFile() const
   //  qInfo() << Q_FUNC_INFO << mUrl.toString() << mUrl.isLocalFile() << mUrl.toLocalFile();
     bool result = false;
     QUrl tQUrl(mUrl);
-    if (fileType()) tQUrl.setScheme(nameType());
+    if (isFileType()) tQUrl.setScheme(schemeName());
     if (tQUrl.isLocalFile())
     {
         const QString cFileString =  tQUrl.toLocalFile();
@@ -106,7 +106,7 @@ ATextList Url::queryMapList()
 
 void Url::clear()
 {
-    nullifyType(), mUrl.clear(), mQuery.clear(), mQueryText.clear(),
+    nullifyScheme(), mUrl.clear(), mQuery.clear(), mQueryText.clear(),
         mQueryList.clear(), mQueryPairs.clear(), mQueryPairMMap.clear();
 }
 
@@ -132,11 +132,11 @@ void Url::set(const QString &s, QUrl::ParsingMode mode)
     }
 
     mString = s;
-    mScheme = mUrl.scheme();
-    type(scheme());
-    if (fileType())
+    mSchemeText = mUrl.scheme();
+    set(scheme());
+    if (isFileType())
     {
-        mUrl.setScheme(mScheme = "file");
+        mUrl.setScheme(mSchemeText = "file");
         mLocalFileInfo = QFileInfo(mUrl.toLocalFile());
 //        qDebug() << mUrl << mScheme << mLocalFileInfo;
     }
@@ -159,19 +159,19 @@ void Url::dir(const QDir &dir)
 bool Url::type(const CText &sch)
 {
     bool result = ! sch.isEmpty();
-    if (result) result &= setType(sch);
-    if (result) mUrl.setScheme(nameType());
+    if (result) result &= scheme(sch);
+    if (result) mUrl.setScheme(schemeName());
     return result;
 }
 
-bool Url::inRangeType(const Type &lo, const Type &hi) const
+bool Url::inRangeScheme(const Scheme &lo, const Scheme &hi) const
 {
-    return Utility::inRange(lo, mType, hi);
+    return Utility::inRange(lo, mScheme, hi);
 }
 
-CText Url::nameType() const
+CText Url::schemeName() const
 {
-    return QVariant(mType).toString();
+    return QVariant(mScheme).toString();
 }
 
 Url::operator QVariant() const
@@ -183,10 +183,10 @@ Url::operator QVariant() const
     return result;
 }
 
-bool Url::setType(const CText &nam)
+bool Url::scheme(const CText &nam)
 {
-    mType = Type(Utility::fromName($null, nam, $max));
-    return inRangeType($null, $max);
+    mScheme = Scheme(Utility::fromName($null, nam, $max));
+    return inRangeScheme($null, $max);
 }
 
 QStringList Url::list(const QString delimtedUrls, const QChar hinge)

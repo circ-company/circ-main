@@ -5,6 +5,6 @@ int main(int argc, char *argv[])
 {
     RYApplication a(argc, argv);
     RYMainWindow w(&a);
-    w.show();
+    a.mainWin(&w);
     return a.exec();
 }

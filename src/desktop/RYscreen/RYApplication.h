@@ -1,7 +1,7 @@
 #pragma once
 
-//#include <irqWidgets/Application.h>
-#include "../../libs/irqWidgets/Application.h"
+#include <Application.h>
+//#include "../../libs/irqWidgets/Application.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -10,8 +10,16 @@
 #include <QJsonDocument>
 #include <QStringList>
 class QAction;
+class QTimer;
 
-#include "ryTaskBar.h"
+#include <Types.h>
+#include <Url.h>
+
+#include <ryFilesInput.h>
+
+class RYMainWindow;
+
+//#include "ryTaskBar.h"
 
 class RYApplication : public Application
 {
@@ -29,6 +37,7 @@ public slots:
     void finish();
 
 signals:
+    void taken(const QImage aImage);
     void finished();
 
 public: // const
@@ -36,11 +45,18 @@ public: // const
 public: // non-const
 
 public: // pointers
+    void mainWin(RYMainWindow * pMW);
+    RYMainWindow * mainWin() const;
 
 
 private:
+    Milliseconds mSampleMsec=1000;
+
     QDir mInputDir;
-    QFileInfoList mFIList;
-  //  QFileInfo mJsonFI;
-    //QJsonDocument mJsonDoc;
+    RYMainWindow * mpMainWin=nullptr;
+    ryFilesInput * mpFilesInput=nullptr;
+    QTimer * mpFilesTimer=nullptr;
 };
+
+inline void RYApplication::mainWin(RYMainWindow *pMW) { Q_CHECK_PTR(pMW); mpMainWin = pMW; }
+inline RYMainWindow *RYApplication::mainWin() const { Q_CHECK_PTR(mpMainWin); return mpMainWin; }

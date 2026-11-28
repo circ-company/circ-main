@@ -11,6 +11,7 @@
 #include <AText.h>
 #include <ATextList.h>
 #include <CText.h>
+#include <CTextList.h>
 #include <Types.h>
 #include <Utility.h>
 
@@ -20,7 +21,7 @@ class Url
 public: // types
     typedef QList<Url> List;
 
-    enum Type : BYTE
+    enum Scheme : BYTE
     {
         $null = 0,
         $File,              //  1-Begin File
@@ -34,12 +35,14 @@ public: // types
         SQL,                //  9
         SQLite,             // 10
         PgSQL,              // 11
-        $max                // 12
+        $Live,              // 12-Begin Live
+        HttpCam,            // 13
+        $max                // 14
     };
 
 public: // ctors
     Url(const QString &aUrlStr, QUrl::ParsingMode mode=QUrl::TolerantMode);
-    Url(const QString &aUrlStr, const Type aType);
+    Url(const QString &aUrlStr, const Scheme aScheme);
     Url(const QDir &aDir);
     Url &operator =(const QString &aUrlStr);
 
@@ -49,7 +52,7 @@ public: // const
     bool isLocalFile() const;
     bool isLocalDir() const;
     AText string() const;
-    CText scheme() const;
+    CText schemeText() const;
     AText username() const;
     AText password() const;
     AText userinfo() const;
@@ -59,7 +62,7 @@ public: // const
     AText path() const;
     AText path(const Index ix) const;
     Count pathCount() const;
-    ATextList paths() const;
+    CTextList paths() const;
     QString toString(const bool encoded=false) const;
     QDir pathDir() const;
     QString localFllePath() const;
@@ -69,32 +72,32 @@ public: // const
     AText value(const AText &queryName) const;
     AText operator [] (const AText &queryName) const;
     ATextList queryMapList();
-    Type type() const;
-    bool isNullType() const;
-    bool fileType() const;
-    bool dirType() const;
-    bool sqlType() const;
-    bool inRangeType(const Type &lo, const Type &hi) const;
-    Type evalueType() const;
-    BYTE valueType() const;
-    CText nameType() const;
+    bool isNullScheme() const;
+    bool isFileType() const;
+    bool isDirType() const;
+    bool isSqlType() const;
+    bool liveType() const;
+    bool inRangeScheme(const Scheme &lo, const Scheme &hi) const;
+    Scheme scheme() const;
+    BYTE schemeValue() const;
+    CText schemeName() const;
     operator QVariant() const;
 
 public: // non-const
     void clear();
+    void set(const Scheme other);
     void set(const QString &s, QUrl::ParsingMode mode=QUrl::TolerantMode);
     void dir(const QDir &dir);
     bool type(const CText &sch);
-    void nullifyType();
-    bool setType(const BYTE val);
-    bool setType(const CText &nam);
-    void setType(const Type other);
+    void nullifyScheme();
+    bool scheme(const BYTE val);
+    bool scheme(const CText &nam);
 
 public: // static
     QStringList list(const QString delimtedUrls, const QChar hinge=QChar(';'));
 
 private:
-    Type mType=Type::$null;
+    Scheme mScheme=Scheme::$null;
     QUrl mUrl;
     QUrlQuery mQuery;
     AText mQueryText;
@@ -104,13 +107,13 @@ private:
     QFileInfo mLocalFileInfo;
     QDir mLocalDir;
     AText mString;
-    CText mScheme;
+    CText mSchemeText;
     AText mUsername;
     AText mPassword;
     AText mHost;
     WORD mPort;
-    AText mPath;
-    ATextList mPathList;
+    CText mPath;
+    CTextList mPathList;
 
 public: // QMetaType
     Url() = default;
@@ -123,25 +126,24 @@ public: // QMetaType
 Q_DECLARE_METATYPE(Url);
 
 inline AText Url::string() const { return mString; }
-inline CText Url::scheme() const { return mScheme; }
+inline CText Url::schemeText() const { return mSchemeText; }
 inline AText Url::operator [](const AText &queryName) const { return value(queryName); }
-inline bool Url::isNullType() const { return Type::$null == mType; }
-inline bool Url::fileType() const { return inRangeType(Type::$File, Type::$Dir); }
-inline bool Url::dirType() const { return inRangeType(Type::$Dir, Type::$SQL); }
-inline bool Url::sqlType() const { return inRangeType(Type::$SQL, Type::$max); }
-inline Url::Type Url::type() const { return mType; }
+inline bool Url::isNullScheme() const { return Scheme::$null == mScheme; }
+inline bool Url::isFileType() const { return inRangeScheme(Scheme::$File, Scheme::$Dir); }
+inline bool Url::isDirType() const { return inRangeScheme(Scheme::$Dir, Scheme::$SQL); }
+inline bool Url::isSqlType() const { return inRangeScheme(Scheme::$SQL, Scheme::$Live); }
+inline bool Url::liveType() const { return inRangeScheme(Scheme::$Live, Scheme::$max); }
 inline AText Url::username() const  { return mUsername; }
 inline AText Url::password() const  { return mPassword; }
 inline AText Url::path() const  { return mPath; }
 inline Count Url::pathCount() const  { return mPathList.count(); }
-inline ATextList Url::paths() const { return mPathList; }
+inline CTextList Url::paths() const { return mPathList; }
 inline QString Url::localFllePath() const { return localFlleInfo().filePath(); }
 inline QFileInfo Url::localFlleInfo() const  { return mLocalFileInfo; }
-
-
-inline Url::Type Url::evalueType() const { return mType; }
-inline BYTE Url::valueType() const { return BYTE(mType); }
-inline void Url::nullifyType() { mType = Type::$null; }
-inline void Url::setType(const Type other) { mType = other; }
+inline Url::Scheme Url::scheme() const { return mScheme; }
+inline BYTE Url::schemeValue() const { return BYTE(mScheme); }
+inline void Url::nullifyScheme() { mScheme = Scheme::$null; }
+inline bool Url::scheme(const BYTE val) { mScheme = Scheme(val); return isValid(); }
+inline void Url::set(const Scheme other) { mScheme = other; }
 
 

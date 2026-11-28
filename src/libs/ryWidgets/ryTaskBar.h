@@ -51,6 +51,6 @@ inline const Size ryTaskBar::buttonSize() const { return cmButtonSize; }
 inline ryTaskButton::Task ryTaskBar::current() const { return mCurrent; }
 inline ryTaskButton::TaskFlags ryTaskBar::enabled() const  { return mEnabled; }
 inline void ryTaskBar::enable(const ryTaskButton::Task aTool) { mEnabled |= ryTaskButton::TaskFlag(1 << aTool); }
-inline void ryTaskBar::disable(const ryTaskButton::Task aTool) { mEnabled &= ~ 1 << aTool; }
+inline void ryTaskBar::disable(const ryTaskButton::Task aTool) { mEnabled &= ~ (1 << aTool); }
 inline void ryTaskBar::enable(const ryTaskButton::TaskFlags aTools) { mEnabled = aTools; }
 

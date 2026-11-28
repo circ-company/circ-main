@@ -5,6 +5,9 @@
 
 #include <Log.h>
 
+#include <ryBaseInput.h>
+#include <ryFilesInput.h>
+
 RYApplication::RYApplication(int argc, char * argv[])
     : Application(argc, argv)
 {
@@ -16,54 +19,88 @@ RYApplication::RYApplication(int argc, char * argv[])
 void RYApplication::initialize()
 {
     FNENTER();
+//    DUMPVAR(arguments().join('^'));
     Application::initialize();
+    QString tInputArg;
     if (argCount() < 1)
-        mInputDir.cd("../FaceIn1");
-    else
-        mInputDir.cd(argAt(0));
-    EXPECTEQ(true, mInputDir.isReadable());
-    EXPECTNOT(mInputDir.isEmpty());
-    FNEMIT("initialized");
-    FNRTNVOID();
+        tInputArg = argAt(0);
+    if (tInputArg.isEmpty())
+        tInputArg = "./Input";
+    mInputDir = QDir::current();
+    DUMPVAR(mInputDir.absolutePath());
+    DUMPVAR(tInputArg);
+    DUMPVAR(mInputDir.exists(tInputArg));
+    if (mInputDir.exists(tInputArg))
+        mInputDir.cd(tInputArg);
+    DUMPVAR(mInputDir.absolutePath());
 
+    ryFilesInput * pFilesInput = new ryFilesInput(mInputDir, this);
+    NEWOBJ(pFilesInput, ryFilesInput, this);
+    mpFilesInput = qobject_cast<ryFilesInput *>(pFilesInput);
+    MASSERT(mpFilesInput);
+    mpFilesInput->initialize();
+    mpFilesTimer = new QTimer(this);
+    MASSERT(mpFilesTimer);
     QTimer::singleShot(100, this, &RYApplication::setup);
+    FNEMIT("initialized");
     emit initialized();
+    FNRTNVOID();
 }
 
 void RYApplication::setup()
 {
     FNENTER();
     Application::setup();
-    const QStringList cFileExtFilters = QStringList() << "*.jpg" << "*.png";
-    mFIList = mInputDir.entryInfoList(cFileExtFilters);
-    FNRTNVOID();
+    ASSERT(mpFilesInput);
+    mpFilesInput->setup();
+    ASSERT(mpFilesTimer);
+    mpFilesTimer->setInterval(mSampleMsec);
+    Q_ASSERT(connect(mpFilesTimer, &QTimer::timeout,
+            this, &RYApplication::processFile));
+    QTimer::singleShot(100, this, &RYApplication::start);
+    FNEMIT(setuped);
     emit setuped();
+    FNRTNVOID();
 }
 
 void RYApplication::start()
 {
     FNENTER();
     Application::start();
-
-    FNRTNVOID();
+    ASSERT(mpFilesInput);
+    mpFilesInput->start();
+    ASSERT(mpFilesTimer);
+    FNEMIT(started);
     emit started();
+    FNRTNVOID();
 }
 
 void RYApplication::processFile()
 {
     FNENTER();
     Application::processFile();
-
+    ASSERT(mpFilesInput);
+//    mpFilesInput->pop();
+    QImage tImage = mpFilesInput->take();
+    if (tImage.isNull())
+    {
+        FNEMIT(taken);
+        emit taken(tImage);
+    }
+    else
+    {
+        FNEMIT(finished);
+        emit finished();
+    }
     FNRTNVOID();
-    emit processedFile(QFileInfo());
 }
 
 void RYApplication::finish()
 {
     FNENTER();
-    Application::processFile();
 
+    FNEMIT(finished);
+    emit finished();
     FNRTNVOID();
-    emit finished()    ;
 }
 

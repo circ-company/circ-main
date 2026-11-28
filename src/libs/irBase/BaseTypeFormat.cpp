@@ -26,6 +26,6 @@ AText BaseTypeFormat::formatUrl(const QVariant &aVar)
 {
     AText result;
     Url tUrl = aVar.value<Url>();
-    result = QString("Url:<%1> Type=%2").arg(tUrl.toString()).arg(tUrl.type());
+    result = QString("Url:<%1> Type=%2").arg(tUrl.toString()).arg(tUrl.scheme());
     return result;
 }

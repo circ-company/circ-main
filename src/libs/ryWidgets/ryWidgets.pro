@@ -3,11 +3,6 @@ TEMPLATE = lib
 DEFINES += RYWIDGETS_LIBRARY
 
 include(../libs.pri)
-include(../../useLog.pri)
-include(../../useTypes.pri)
-include(../../useCore.pri)
-include(../../useColor.pri)
-include(../../useQWidgets.pri)
 
 SOURCES += \
     BaseRYScreen.cpp \
@@ -33,3 +28,9 @@ unix {
     target.path = /usr/lib
 }
 !isEmpty(target.path): INSTALLS += target
+
+LIBS += -L$$DESTDIR -lirCore -lirColor
+
+DEPENDPATH += $$PWD/../irCore
+DEPENDPATH += $$PWD/../irColor
+
