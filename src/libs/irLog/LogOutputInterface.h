@@ -10,7 +10,7 @@ public: // ctor
 
 public: // const
     bool isOpen() const;
-    Url::Type type() const;
+    Url::Scheme type() const;
 
 public: // npn-const
     void set(const Url &url);

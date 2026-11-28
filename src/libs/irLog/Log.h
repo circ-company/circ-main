@@ -5,7 +5,7 @@
 #include <CodeContext.h>
 #include <StatusLevel.h>
 
-#include "LogClass.h"
+#include "LogFunction.h"
 #include "LogMacros.h"
 
 #define FNENTER() LogFunction logFunction(CODECONTEXT());
@@ -29,12 +29,13 @@
             li.dumpVar(qv, #var); LOG->enqueue(li); }
 #define DUMPQSL(qsl) { foreach(const QString cSt, qsl) qInfo() << cSt; }
 #define DUMPQBAL(qbal) { foreach(const QByteArray cBA, qbal) qInfo() << cBA; }
-
+#if 0
 #define CONNECT(sobj, sig, robj, slt) \
           { LOGITEM(Log::Connect, StatusLevel::Error, CODECONTEXT()); \
             li.connect(sobj, QMetaMethod::fromSignal(sig), \
             robj, QMetaMethod::fromSignal(slt), #sobj, #sig, #robj, #slt); \
             LOG->enqueue(li); }
+#endif
 
 #define STARTMSG(msg)       MESSAGELI(StatusLevel::Start, msg);
 #define TRACE(msg)          MESSAGELI(StatusLevel::Trace, msg);
@@ -56,14 +57,14 @@
 
 #define WEXPECTIS(act)      EXPECT2LI(Log::Is, StatusLevel::WExpect, act);
 #define WEXPECTNOT(act)     EXPECT2LI(Log::Not, StatusLevel::WExpect, act);
-#define WEXPECT(op, exp, act) EXPECT4LI(op, StatusLevel::WExpect, exp, act);
 #define WEXPECTEQ(exp, act) EXPECT4LI(Log::Equal, StatusLevel::WExpect, exp, act);
 #define WEXPECTNE(exp, act) EXPECT4LI(Log::NotEqual, StatusLevel::WExpect, exp, act);
 #define WEXPECTGT(exp, act) EXPECT4LI(Log::Greater, StatusLevel::WExpect, exp, act);
-#define EXPECTEQ(exp, act) EXPECT4LI(Log::Equal, StatusLevel::Expect, exp, act);
+#define EXPECTEQ(exp, act)  EXPECT4LI(Log::Equal, StatusLevel::Expect, exp, act);
 
 #define EXPECTIS(act)       ASSERTLI(Log::True, StatusLevel::Expect, act);
 #define EXPECTNOT(act)      ASSERTLI(Log::False, StatusLevel::Expect, act);
+#define EXPECTNE(exp, act)  EXPECT4LI(Log::NotEqual, StatusLevel::Expect, exp, act);
 
 #define WCKPOINTER(ptr)     CHECKPTR(StatusLevel::WNullPtr, ptr);
 #define CKPOINTER(ptr)      CHECKPTR(StatusLevel::NullPtr, ptr);

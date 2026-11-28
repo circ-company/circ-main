@@ -53,6 +53,6 @@
     LOG->flush(); \
     if(li.isFault()) Q_ASSERT(false); \
 } \
-
+//#define WEXPECT(op, exp, act) EXPECT4LI(op, StatusLevel::WExpect, exp, act);
 
 

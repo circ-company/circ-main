@@ -18,7 +18,11 @@ qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
-unix:!macx: LIBS += -L$$DESTDIR -lirBase -lirLog -lirMatGeo -lryWidgets -lirqWidgets
+LIBS *= -L$$DESTDIR
+LIBS *= -lirBase -lirLog -lirMatGeo -lirqWidgets
+LIBS *= -lryWidgets -lryInput
 
 message(===RYscreen.pro: DESTDIR=$$DESTDIR LIBS=$$LIBS)
+
+
 
