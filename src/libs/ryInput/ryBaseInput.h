@@ -50,9 +50,3 @@ private:
     Size mScaleSize=Size(128);
     QList<Image> mImageList;
 };
-
-inline Size ryBaseInput::scaleTo() const { return mScaleSize; }
-inline void ryBaseInput::scaleTo(const Size sz) { mScaleSize = sz; }
-inline const QDir ryBaseInput::dir() const { return cmDir; }
-
-

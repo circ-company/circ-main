@@ -1,6 +1,6 @@
 #pragma once
 
-//#include <irqWidgets/Application.h>
+#include <Application.h>
 //#include "../../libs/irqWidgets/Application.h"
 
 #include <QDir>
@@ -36,7 +36,6 @@ public slots:
     void finish();
 
 signals:
-    void taken(const Image aImage);
     void finished();
 
 public: // const
