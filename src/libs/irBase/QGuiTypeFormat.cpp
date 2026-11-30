@@ -15,6 +15,8 @@ static QString qiFormatName(const QImage::Format qif)
 void QGuiTypeFormat::registerQGui()
 {
     registerFunction(QMetaType::QBitArray, &formatImage);
+    registerFunction(QMetaType::QPoint, &formatPoint);
+    registerFunction(QMetaType::QSize, &formatSize);
 
 }
 
@@ -27,3 +29,16 @@ AText QGuiTypeFormat::formatImage(const QVariant &aVar)
         .arg(qiFormatName(tImage.format()))
         .arg(tImage.format());
 }
+
+AText QGuiTypeFormat::formatPoint(const QVariant &aVar)
+{
+    const QPoint cPt = aVar.toPoint();
+    return QString("Point(X%1,Y%2)").arg(cPt.x()).arg(cPt.y());
+}
+
+AText QGuiTypeFormat::formatSize(const QVariant &aVar)
+{
+    const QSize cSz = aVar.toSize();
+    return QString("Size(H%1,W%2)").arg(cSz.height()).arg(cSz.width());
+}
+

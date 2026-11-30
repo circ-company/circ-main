@@ -2,16 +2,18 @@
 
 const QDateTime MillisecondTime::smBaseDateTime(QDateTime::currentDateTime());
 const MillisecondTime MillisecondTime::smBaseMST(smBaseDateTime);
-const MillisecondTime MillisecondTime::smNullMST(INT64_MIN);
+const MillisecondTime MillisecondTime::smNullMST(Milliseconds(INT64_MIN));
 
 
-MillisecondTime::MillisecondTime(Milliseconds ems) : mEpochMS(ems) {;}
+MillisecondTime::MillisecondTime(const bool aCurrent)
+    : mEpochMS(aCurrent ? Milliseconds(QDateTime::currentMSecsSinceEpoch()) : Milliseconds(INT64_MIN)) {;}
+MillisecondTime::MillisecondTime(const Milliseconds ems) : mEpochMS(ems) {;}
 MillisecondTime::MillisecondTime(const QDateTime & dt)
-    : mEpochMS(dt.isValid() ? dt.toMSecsSinceEpoch() : INT64_MIN) {;}
+    : mEpochMS(dt.isValid() ? dt.toMSecsSinceEpoch() : smNullMST()) {;}
 
 MillisecondTime MillisecondTime::current(void)
 {
-    return MillisecondTime(QDateTime::currentMSecsSinceEpoch());
+    return MillisecondTime(Milliseconds(QDateTime::currentMSecsSinceEpoch()));
 }
 
 MillisecondTime MillisecondTime::fromIso(const QString & isoDateTime)

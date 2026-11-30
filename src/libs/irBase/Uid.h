@@ -188,10 +188,8 @@ public: // pointers
 
 public: // static
     static Uid reference();
+    static Uid omni();
     static DWORD machineAddress();
-  //  static DWORD macAddress();
-//    static void useMachineAddress();
-  //  static void overrideMacAddress(const DWORD dw24);
     static QDateTime fixedTimestamp();
     static void useCurrentTimestamp();
     static void setFixedTimestamp(const QDateTime &dttm);

@@ -183,6 +183,11 @@ Url::operator QVariant() const
     return result;
 }
 
+bool Url::less(const Url &other)
+{
+    return toString() < other.toString();
+}
+
 bool Url::scheme(const CText &nam)
 {
     mScheme = Scheme(Utility::fromName($null, nam, $max));
@@ -201,6 +206,9 @@ QStringList Url::list(const QString delimtedUrls, const QChar hinge)
     return result;
 }
 
-
+bool operator < (const Url &lhs, const Url &rhs)
+{
+    return lhs.string() < rhs.string();
+}
 
 

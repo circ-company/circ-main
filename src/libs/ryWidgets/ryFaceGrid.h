@@ -7,10 +7,16 @@ class QGridLayout;
 #include <ColorWheel.h>
 #include <Label.h>
 #include <Size.h>
+#include <Triple.h>
+#include <Uid.h>
+class FaceWidget;
 
 class ryFaceGrid : public QWidget
 {
-public:
+public: // types
+    typedef Triple<Index> TripIx;
+
+public: // ctors
     ryFaceGrid(QWidget *parent = nullptr);
 
 public slots: // non-const
@@ -26,9 +32,17 @@ signals:
     void readied();
 
 public: // const
-    const Size gridElements() const;
+    const Size gridSize() const;
+    Point gridPoint(const Index aGridIx) const;
+    bool contains(const Uid aUid) const;
+    TripIx tripix(const Uid aUid) const;
 
 public: // non-const
+    void clear(const Uid aUid);
+    void set(const Uid aUid, const TripIx tix);
+    void set(const Uid aUid, FaceWidget * pFace);
+    void set(const Index aGridIx, FaceWidget * pFace);
+    void set(const Point aGridPt, FaceWidget * pFace);
 
 public: // static
 
@@ -37,7 +51,8 @@ public: // pointers
 
 private:
     QGridLayout * mpLayout=nullptr;
+    QMap<Uid, TripIx> mUidTripIxMap;
 };
 
-inline const Size ryFaceGrid::gridElements() const { return Size(10, 6); }
+inline const Size ryFaceGrid::gridSize() const { return Size(10, 6); }
 inline QGridLayout *ryFaceGrid::layout() { Q_CHECK_PTR(mpLayout); return mpLayout; }

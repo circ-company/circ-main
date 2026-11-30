@@ -20,6 +20,7 @@ HEADERS += \
     Rect.h \
     SCRect.h \
     Size.h \
+    Triple.h \
     irMatGeo_global.h \
     irMatGeo.h
 

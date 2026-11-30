@@ -82,6 +82,8 @@ public: // const
     BYTE schemeValue() const;
     CText schemeName() const;
     operator QVariant() const;
+    bool less(const Url &other);
+    bool operator < (const Url &other);
 
 public: // non-const
     void clear();
@@ -119,9 +121,10 @@ public: // QMetaType
     Url() = default;
     ~Url() = default;
     Url(const Url &) = default;
-
     const Url & it() const { return *this; }
 };
+
+extern bool operator < (const Url &lhs, const Url &rhs);
 
 Q_DECLARE_METATYPE(Url);
 
@@ -142,8 +145,8 @@ inline QString Url::localFllePath() const { return localFlleInfo().filePath(); }
 inline QFileInfo Url::localFlleInfo() const  { return mLocalFileInfo; }
 inline Url::Scheme Url::scheme() const { return mScheme; }
 inline BYTE Url::schemeValue() const { return BYTE(mScheme); }
+inline bool Url::operator <(const Url &other) { return less(other); }
 inline void Url::nullifyScheme() { mScheme = Scheme::$null; }
 inline bool Url::scheme(const BYTE val) { mScheme = Scheme(val); return isValid(); }
 inline void Url::set(const Scheme other) { mScheme = other; }
-
 

@@ -331,6 +331,11 @@ Uid Uid::reference()
     return result;
 }
 
+Uid Uid::omni()
+{
+    return Uid(0xFFFFFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFFFFFFFFFFLL);
+}
+
 DWORD Uid::machineAddress()
 {
     DWORD result = 0;
@@ -341,16 +346,7 @@ DWORD Uid::machineAddress()
     return result;
 }
 
-XText Uid::xtext(const Segment uidseg) const
-{
-    XText result;
-    if (isValidSegment(uidseg))
-    {
-        const QWORD cQW = segment(uidseg);
-        result.set(&cQW, segmentBitLength(uidseg) / 8);
-    }
-    return result;
-}
+
 
 bool Uid::isVarNcs(const Variant var)
 {

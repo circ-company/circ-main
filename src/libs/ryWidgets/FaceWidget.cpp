@@ -22,6 +22,7 @@ FaceWidget::FaceWidget(QWidget *parent)
 void FaceWidget::dummy(const Index ix)
 {
     FNENTER();
+    FNARG(ix, Index);
     const QColor cColor = (ix < 0) ? baseColor() : mBaseColors[ix % mBaseColors.count()];
     QPixmap tPixmap(baseSize());
     tPixmap.fill(cColor.lighter(130));
@@ -34,4 +35,6 @@ void FaceWidget::dummy(const Index ix)
     tPainter.drawEllipse(SCRect(Size(64), Point(63, 63)));
     tPainter.end();
     setPixmap(tPixmap);
+    mDummy = true;
+    FNRTNVOID();
 }

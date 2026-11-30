@@ -9,7 +9,8 @@
 class MillisecondTime
 {
 public: // ctors
-    MillisecondTime(Milliseconds ems);
+    MillisecondTime(const bool current);
+    MillisecondTime(const Milliseconds ems);
     MillisecondTime(const QDateTime & dt);
 
 public: // const
