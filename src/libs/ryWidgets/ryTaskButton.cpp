@@ -18,6 +18,8 @@ ryTaskButton::ryTaskButton(ryTaskBar *parent)
 {
     FNENTER();
     setObjectName("ryTaskButton:null");
+    EXPECTIS(false);
+    FNRTNVOID();
 }
 
 ryTaskButton::ryTaskButton(const Task aTask, const Color aBaseColor, ryTaskBar *parent)
@@ -34,6 +36,7 @@ ryTaskButton::ryTaskButton(const Task aTask, const Color aBaseColor, ryTaskBar *
     setUserText(name()());
     EXPECTEQ(Color::ORGB, aBaseColor.representation());
     EXPECTEQ(Color::ORGB, mBaseColor.representation());
+    FNRTNVOID();
 }
 
 Color ryTaskButton::baseColor() const
@@ -103,4 +106,5 @@ void ryTaskButton::paintEvent(QPaintEvent *event)
     tPainter.end();
     EXPECTEQ(size(), bar()->buttonSize());
     resize(bar()->buttonSize());
+    FNRTNVOID();
 }

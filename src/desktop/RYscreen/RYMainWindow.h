@@ -2,29 +2,39 @@
 
 #include <QMainWindow>
 
+#include <QList>
+#include <QMap>
 class QHBoxLayout;
 
 #include <Size.h>
+#include <Triple.h>
 #include <Types.h>
+class Uid;
 
 class RYApplication;
 class ryFaceGrid;
 class ryTaskBar;
+class FaceWidget;
 
 class RYMainWindow : public QMainWindow
 {
     Q_OBJECT
+public: // types
+    typedef Triple<Index> TripIx;
+    typedef QMap<Milliseconds, Uid>  OldeestMap;
+    typedef OldeestMap::Iterator OldestIterator;
 
 public: // ctors
     RYMainWindow(RYApplication *parent);
-    ~RYMainWindow();
-
 
 public slots:
     void run();
     void initialize();
     void setup();
     void ready();
+    void clear(const Uid &aUid);
+    void start(const Uid &aUid);
+    void show(const Uid &aUid, FaceWidget * pFace);
 
 signals:
     void running();
@@ -35,8 +45,11 @@ signals:
 public: // const
     const Size screenSize() const;
     const Size faceSize() const;
+    bool contains(const Uid &aUid) const;
+    Index row(const Uid &aUid) const;
 
-public slots: // non-const
+public: // non-const
+    Index makeAvailableRow(const Uid &aUid);
 
 public: // pointers
     QHBoxLayout * layout();
@@ -50,6 +63,9 @@ private:
     QWidget * mpMainWidget=nullptr;
     ryTaskBar * mpTaskBar=nullptr;
     ryFaceGrid * mpFaceGrid=nullptr;
+    QList<Uid> mRowUidList;
+    QList<TripIx> mRowTripIxList;
+    OldeestMap mOldestUidMap;
 };
 
 inline const Size RYMainWindow::screenSize() const  { return cmScreenSize; }

@@ -59,12 +59,17 @@
 #define WEXPECTNOT(act)     EXPECT2LI(Log::Not, StatusLevel::WExpect, act);
 #define WEXPECTEQ(exp, act) EXPECT4LI(Log::Equal, StatusLevel::WExpect, exp, act);
 #define WEXPECTNE(exp, act) EXPECT4LI(Log::NotEqual, StatusLevel::WExpect, exp, act);
+#define WEXPECTLT(exp, act) EXPECT4LI(Log::Less, StatusLevel::WExpect, exp, act);
+#define WEXPECTLE(exp, act) EXPECT4LI(Log::LessEqual, StatusLevel::WExpect, exp, act);
 #define WEXPECTGT(exp, act) EXPECT4LI(Log::Greater, StatusLevel::WExpect, exp, act);
-#define EXPECTEQ(exp, act)  EXPECT4LI(Log::Equal, StatusLevel::Expect, exp, act);
+#define WEXPECTGE(exp, act) EXPECT4LI(Log::GreaterEqual, StatusLevel::WExpect, exp, act);
 
 #define EXPECTIS(act)       ASSERTLI(Log::True, StatusLevel::Expect, act);
 #define EXPECTNOT(act)      ASSERTLI(Log::False, StatusLevel::Expect, act);
 #define EXPECTNE(exp, act)  EXPECT4LI(Log::NotEqual, StatusLevel::Expect, exp, act);
+#define EXPECTEQ(exp, act)  EXPECT4LI(Log::Equal, StatusLevel::Expect, exp, act);
+#define EXPECTLE(exp, act)  EXPECT4LI(Log::LessEqual, StatusLevel::Expect, exp, act);
+#define EXPECTGT(exp, act)  EXPECT4LI(Log::Greater, StatusLevel::Expect, exp, act);
 
 #define WCKPOINTER(ptr)     CHECKPTR(StatusLevel::WNullPtr, ptr);
 #define CKPOINTER(ptr)      CHECKPTR(StatusLevel::NullPtr, ptr);
