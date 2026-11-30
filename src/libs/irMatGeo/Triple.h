@@ -11,12 +11,12 @@ template <typename T> class Triple
 public: // ctors
     Triple() : mTriple{0,0,0} {;}
     Triple(const T aUpperT)
-        : mTriple{0, 0, aUpperT} {;}
+        : mTriple({0, 0, aUpperT}) {;}
     Triple(const T aLowerT, const T aUpperT)
-        : mTriple{aLowerT, aLowerT, aUpperT}
+        : mTriple({aLowerT, aLowerT, aUpperT})
         { EXPECTLE(aLowerT, aUpperT); }
     Triple(const T aLowerT, const T aInitialT, const T aUpperT)
-        : mTriple{aLowerT, aInitialT, aUpperT}
+        : mTriple({aLowerT, aInitialT, aUpperT})
         { EXPECTLE(aLowerT, aInitialT);  EXPECTLE(aInitialT, aUpperT); }
 
 public: // const
