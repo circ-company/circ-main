@@ -127,11 +127,16 @@ void RYMainWindow::took(const Image &aImage)
 {
     FNENTER();
     FNARG(aImage.size(), QSize);
+<<<<<<< HEAD
     #ifndef __clang_analyzer__
     FaceWidget * pFW = new FaceWidget(aImage, faceGrid());
     #endif
     ASSERT(!"done"); Q_UNUSED(pFW);
 
+=======
+    FaceWidget * pFW = new FaceWidget(aImage, this);
+    ASSERT(!"finished"); Q_UNUSED(aImage);
+>>>>>>> cd11ad7 (Refactor Image & Id.)
     FNRTNVOID();
 }
 

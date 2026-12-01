@@ -19,8 +19,12 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 LIBS *= -L$$DESTDIR
+<<<<<<< HEAD
 LIBS *= -lirBase -lirLog -lirMatGeo  -lirColor -lirImage
 LIBS *= -lirqWidgets
+=======
+LIBS *= -lirBase -lirLog -lirMatGeo -lirqWidgets -lirColor -lirImage
+>>>>>>> cd11ad7 (Refactor Image & Id.)
 LIBS *= -lryWidgets -lryInput
 
 message(===RYscreen.pro: DESTDIR=$$DESTDIR LIBS=$$LIBS)

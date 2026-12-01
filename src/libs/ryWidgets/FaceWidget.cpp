@@ -18,9 +18,15 @@ FaceWidget::FaceWidget(QWidget *parent)
 {
     if (mBaseColors.isEmpty())
     {
+<<<<<<< HEAD
         mBaseColors = QList<QColor>() << Qt::blue << Qt::cyan << Qt::darkCyan
                                       << QColor(127, 0, 255) << QColor(127, 127, 255)
                                       << QColor(0, 127, 255) << QColor(127, 255, 255);
+=======
+        mBaseColors = QList<QColor>() << Qt::blue << Qt::darkBlue << Qt::cyan << Qt::darkCyan
+                                      << QColor(127, 0, 255) << QColor(127, 127, 255)
+                                      << QColor(0, 127, 255);
+>>>>>>> cd11ad7 (Refactor Image & Id.)
         mBaseColor = mBaseColors.first();
     }
 }
@@ -35,6 +41,7 @@ FaceWidget::FaceWidget(const Image &aInputImage,
     show(Scaled);
 }
 
+<<<<<<< HEAD
 void FaceWidget::set(const State aState, const Image aImage)
 {
     FNENTER();
@@ -55,15 +62,21 @@ void FaceWidget::set(const State aState, const Image aImage)
     FNRTNVOID();
 }
 
+=======
+>>>>>>> cd11ad7 (Refactor Image & Id.)
 void FaceWidget::show(const State aState)
 {
     FNENTER();
     FNARG(aState, int);
+<<<<<<< HEAD
     const State cState = validateState(aState);
     WEXPECTNE($null, cState);
     WEXPECTNOT(mImageStateList[cState].isNull());
     if ($null != cState && mImageStateList[cState].notNull())
         Label::setPixmap(mImageStateList[cState].pixmap());
+=======
+
+>>>>>>> cd11ad7 (Refactor Image & Id.)
     FNRTNVOID();
 }
 

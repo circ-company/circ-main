@@ -84,9 +84,15 @@ void RYApplication::processFile()
     Application::processFile();
     ASSERT(mpFilesInput);
     WANTDO("mpFilesInput->pop() & popped() signal handler");
+<<<<<<< HEAD
     Image tImage = mpFilesInput->take();
     if (tImage.notNull())
+=======
+    QImage tQImage = mpFilesInput->take();
+    if ( ! tQImage.isNull())
+>>>>>>> cd11ad7 (Refactor Image & Id.)
     {
+        Image tImage(tQImage);
         FNEMIT(taken);
         emit taken(tImage);
     }

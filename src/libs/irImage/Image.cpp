@@ -9,7 +9,10 @@
 Image::QIFormat Image::smQIFormatColor = QImage::Format_Invalid;
 Image::QIFormat Image::smQIFormatGrey  = QImage::Format_Invalid;
 Qt::AspectRatioMode Image::smMode = Qt::IgnoreAspectRatio;
+<<<<<<< HEAD
 QStringList Image::smFormatNames;
+=======
+>>>>>>> cd11ad7 (Refactor Image & Id.)
 
 Image::Image(const QFileInfo &aFI)
 {
@@ -23,6 +26,7 @@ Image::Image(const QImage &aQImage, const Id &aId)
     set(aQImage), set(aId);
 }
 
+<<<<<<< HEAD
 QString Image::toQString() const
 {
     QString result;
@@ -39,6 +43,8 @@ Image::QIFormat Image::format() const
     return result;
 }
 
+=======
+>>>>>>> cd11ad7 (Refactor Image & Id.)
 QVariant Image::toVariant() const
 {
     QVariant result;
@@ -84,13 +90,20 @@ bool Image::set(const QImage &aQImage)
     TriBool result;
     QImage tImage;
     if (aQImage.isGrayscale())
+<<<<<<< HEAD
         tImage = aQImage.convertedTo(baseGreyFormat());
     else
         tImage = aQImage.convertedTo(baseColorFormat());
+=======
+        QImage tImage = aQImage.convertedTo(baseGreyFormat());
+    else
+        QImage tImage = aQImage.convertedTo(baseColorFormat());
+>>>>>>> cd11ad7 (Refactor Image & Id.)
     WASSERT(!"done?");
     if ( ! tImage.isNull())
     {
         mQImage = tImage;
+<<<<<<< HEAD
         result.set(true);
     }
     return bool(result);
@@ -101,6 +114,10 @@ Pixmap Image::pixmap()
     Pixmap result;
     if (notNull())
         result = Pixmap(toQImage());
+=======
+        result.set();
+    }
+>>>>>>> cd11ad7 (Refactor Image & Id.)
     return result;
 }
 
@@ -129,6 +146,7 @@ QStringList Image::dirEntryFilters()
     return result;
 }
 
+<<<<<<< HEAD
 QStringList Image::formatNameList()
 {
     QStringList result;
@@ -199,6 +217,13 @@ Image::QIFormat Image::baseColorFormat()
     return smQIFormatColor ? smQIFormatColor : QImage::Format_ARGB32;
 }
 
+=======
+Image::QIFormat Image::baseColorFormat()
+{
+    return smQIFormatColor ? smQIFormatColor : QImage::Format_ARGB32;
+}
+
+>>>>>>> cd11ad7 (Refactor Image & Id.)
 QImage::Format Image::baseGreyFormat()
 {
     return smQIFormatGrey ? smQIFormatGrey : QImage::Format_Grayscale8;

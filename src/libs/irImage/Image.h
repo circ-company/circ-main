@@ -24,6 +24,7 @@ public: // ctors
 
 public: // const
     bool isNull() const;
+<<<<<<< HEAD
     bool notNull() const;
     Size size() const;
     SCRect rect() const;
@@ -34,6 +35,12 @@ public: // const
     const Uid uid() const;
 
     QString toQString() const;
+=======
+    Size size() const;
+    SCRect rect() const;
+    FileInfo fileInfo() const;
+    Key fileKey() const;
+>>>>>>> cd11ad7 (Refactor Image & Id.)
     QImage toQImage() const;
     QVariant toVariant() const;
 
@@ -56,9 +63,12 @@ public: // static
     static QString openFileFilters();
     static Count formatCount();
     static QStringList dirEntryFilters();
+<<<<<<< HEAD
     static QStringList formatNameList();
     static QStringList formatNames();
     static QString formatName(const QIFormat aQIF);
+=======
+>>>>>>> cd11ad7 (Refactor Image & Id.)
 protected: // static
     static Size defaultSize(const Size aSize);
 
@@ -81,7 +91,10 @@ private:
     static Size smDefaultSize;
     static QIFormat smQIFormatColor;
     static QIFormat smQIFormatGrey;
+<<<<<<< HEAD
     static QStringList smFormatNames;
+=======
+>>>>>>> cd11ad7 (Refactor Image & Id.)
     static Qt::AspectRatioMode smMode;
 
 public: // QMetaType
@@ -96,9 +109,13 @@ public: // QMetaType
 Q_DECLARE_METATYPE(Image);
 
 inline bool Image::isNull() const { return mQImage.isNull() || fileInfo().isNull(); }
+<<<<<<< HEAD
 inline bool Image::notNull() const { return ! isNull(); }
 inline Size Image::size() const { return toQImage().size(); }
 inline QString Image::formatName() const { return formatName(format()); }
+=======
+inline Size Image::size() const { return toQImage().size(); }
+>>>>>>> cd11ad7 (Refactor Image & Id.)
 inline QImage Image::toQImage() const { return mQImage; }
 inline void Image::set(const Id &aId) { mId = aId; }
 inline FileInfo Image::fileInfo() const { return mFileInfo; }
