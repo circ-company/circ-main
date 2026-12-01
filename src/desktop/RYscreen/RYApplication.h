@@ -12,6 +12,7 @@
 class QAction;
 class QTimer;
 
+#include <Image.h>
 #include <Types.h>
 #include <Url.h>
 
@@ -28,16 +29,14 @@ public:
     RYApplication(int argc, char *argv[]);
 
 public slots:
-//    void run();
     void initialize();
     void setup();
-    //void ready();
     void start();
     void processFile();
     void finish();
 
 signals:
-    void taken(const QImage aImage);
+    void taken(const Image aImage);
     void finished();
 
 public: // const

@@ -5,6 +5,7 @@
 
 #include <Log.h>
 
+#include <RYMainWindow.h>
 #include <ryBaseInput.h>
 #include <ryFilesInput.h>
 
@@ -57,6 +58,8 @@ void RYApplication::setup()
     mpFilesTimer->setInterval(mSampleMsec);
     Q_ASSERT(connect(mpFilesTimer, &QTimer::timeout,
             this, &RYApplication::processFile));
+    Q_ASSERT(connect(this, &RYApplication::taken,
+                     mainWin(), &RYMainWindow::took));
     QTimer::singleShot(100, this, &RYApplication::start);
     FNEMIT(setuped);
     emit setuped();
@@ -80,10 +83,11 @@ void RYApplication::processFile()
     FNENTER();
     Application::processFile();
     ASSERT(mpFilesInput);
-//    mpFilesInput->pop();
-    QImage tImage = mpFilesInput->take();
-    if (tImage.isNull())
+    WANTDO("mpFilesInput->pop() & popped() signal handler");
+    QImage tQImage = mpFilesInput->take();
+    if ( ! tQImage.isNull())
     {
+        Image tImage(tQImage);
         FNEMIT(taken);
         emit taken(tImage);
     }
