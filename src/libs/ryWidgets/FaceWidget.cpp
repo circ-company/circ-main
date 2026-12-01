@@ -12,11 +12,33 @@
 
 FaceWidget::FaceWidget(QWidget *parent)
     : Label(parent)
+    , mDummy(false)
 {
-    mBaseColors = QList<QColor>() << Qt::blue << Qt::darkBlue << Qt::cyan << Qt::darkCyan
-                                  << QColor(127, 0, 255) << QColor(127, 127, 255)
-                                  << QColor(0, 127, 255);
-    mBaseColor = mBaseColors.first();
+    if (mBaseColors.isEmpty())
+    {
+        mBaseColors = QList<QColor>() << Qt::blue << Qt::darkBlue << Qt::cyan << Qt::darkCyan
+                                      << QColor(127, 0, 255) << QColor(127, 127, 255)
+                                      << QColor(0, 127, 255);
+        mBaseColor = mBaseColors.first();
+    }
+}
+
+FaceWidget::FaceWidget(const Image &aInputImage,
+                       QWidget *parent)
+    : Label(parent)
+    , mDummy(false)
+{
+    mImageStateList.fill(Image(), $max);
+    mImageStateList[$null] = aInputImage;
+    show(Scaled);
+}
+
+void FaceWidget::show(const State aState)
+{
+    FNENTER();
+    FNARG(aState, int);
+
+    FNRTNVOID();
 }
 
 void FaceWidget::dummy(const Index ix)

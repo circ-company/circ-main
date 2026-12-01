@@ -6,6 +6,7 @@
 #include <QMap>
 class QHBoxLayout;
 
+#include <Image.h>
 #include <Size.h>
 #include <Triple.h>
 #include <Types.h>
@@ -21,8 +22,8 @@ class RYMainWindow : public QMainWindow
     Q_OBJECT
 public: // types
     typedef Triple<Index> TripIx;
-    typedef QMap<Milliseconds, Uid>  OldeestMap;
-    typedef OldeestMap::Iterator OldestIterator;
+    typedef QMap<Milliseconds, Uid>  OldestMap;
+    typedef OldestMap::Iterator OldestIterator;
 
 public: // ctors
     RYMainWindow(RYApplication *parent);
@@ -34,7 +35,9 @@ public slots:
     void ready();
     void clear(const Uid &aUid);
     void start(const Uid &aUid);
+    void took(const Image &aImage);
     void show(const Uid &aUid, FaceWidget * pFace);
+
 
 signals:
     void running();
@@ -65,7 +68,7 @@ private:
     ryFaceGrid * mpFaceGrid=nullptr;
     QList<Uid> mRowUidList;
     QList<TripIx> mRowTripIxList;
-    OldeestMap mOldestUidMap;
+    OldestMap mOldestUidMap;
 };
 
 inline const Size RYMainWindow::screenSize() const  { return cmScreenSize; }

@@ -19,7 +19,7 @@
     TND(Uid, uid, 0) \
     TND(IdNo, idno, 0) \
     TND(Key, key, Key()) \
-    TND(QString, name, QString()) \
+    TND(AText, name, AText()) \
     TND(KeyMap, var, KeyMap()) \
     TND(Uid, parentuid, Uid()) \
     TND(UidList, childuids, UidList()) \
@@ -49,11 +49,11 @@ public: // our ctors
     Id(const Uid &u);
     Id(const Uid &u, const IdNo i);
     Id(const Uid &u, const Key &k);
-    Id(const Uid &u, const QString &n);
+    Id(const Uid &u, const AText &aName);
     Id(const IdNo i);
     Id(const Key &k);
-    Id(const QString &n);
-    Id(const Uid &u, const IdNo i, const Key &k, const QString &n);
+    Id(const AText &aName);
+    Id(const Uid &u, const IdNo i, const Key &k, const AText &aName);
 
 public: // const
     bool isNull() const;
@@ -62,6 +62,7 @@ public: // const
     bool less(const Id &rhs) const;
     bool operator < (const Id &rhs) const;
     QString toString() const;
+    QVariant toVariant() const;
 
 public: // non-const
     void clear();
@@ -69,14 +70,14 @@ public: // non-const
     void set(const Uid::Version ver);
     void set(const Uid &u, const IdNo i);
     void set(const Uid &u, const Key &k);
-    void set(const Uid &u, const QString &n);
-    void set(const Uid &u, const IdNo i, const Key &k, const QString &n);
+    void set(const Uid &u, const AText &aName);
+    void set(const Uid &u, const IdNo i, const Key &k, const AText &aName);
 
 private:
     static QWORD smCtorSeq;
 };
 
-//extern bool operator < (const Id &lhs,const Id &rhs);
+extern bool operator < (const Id &lhs,const Id &rhs);
 extern QDebug operator << (QDebug debug, const Id &ident);
 
 inline bool Id::isNull() const { return uid().isNull(); }

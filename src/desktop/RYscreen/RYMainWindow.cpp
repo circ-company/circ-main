@@ -6,6 +6,7 @@
 #include <Log.h>
 #include <MillisecondTime.h>
 
+#include <FaceWidget.h>
 #include <ryFaceGrid.h>
 #include <ryTaskBar.h>
 
@@ -116,6 +117,15 @@ void RYMainWindow::start(const Uid &aUid)
     WEXPECTLT(tRow, Index(faceGrid()->gridSize().rows()));
     if (tRow >= 0 && tRow < Index(faceGrid()->gridSize().rows()))
         faceGrid()->set(aUid, mRowTripIxList[tRow]);
+    FNRTNVOID();
+}
+
+void RYMainWindow::took(const Image &aImage)
+{
+    FNENTER();
+    FNARG(aImage.size(), QSize);
+    FaceWidget * pFW = new FaceWidget(aImage, this);
+    ASSERT(!"finished"); Q_UNUSED(aImage);
     FNRTNVOID();
 }
 

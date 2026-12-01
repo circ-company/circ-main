@@ -11,12 +11,12 @@ QWORD Id::smCtorSeq = 0;
 Id::Id(const bool nilUid) : data(new IdData) { uid(nilUid); ctor(); }
 Id::Id(const Uid &u, const IdNo i)  : data(new IdData) { set(u, i); ctor(); }
 Id::Id(const Uid &u, const Key &k) : data(new IdData) { set(u, k); ctor(); }
-Id::Id(const Uid &u, const QString &n) : data(new IdData) { set(u, n); ctor(); }
+Id::Id(const Uid &u, const AText &aName) : data(new IdData) { set(u, aName); ctor(); }
 Id::Id(const IdNo i) : data(new IdData) { uid(false); idno(i); ctor(); }
 Id::Id(const Key &k) : data(new IdData) { uid(false); key(k); ctor(); set(Uid::VerTextSha); }
-Id::Id(const QString &n) : data(new IdData) { uid(false); name(n); ctor(); }
-Id::Id(const Uid &u, const IdNo i, const Key &k, const QString &n)
-    : data(new IdData) { uid(u); idno(i); key(k); name(n); ctor(); }
+Id::Id(const AText &aName) : data(new IdData) { uid(false); name(aName); ctor(); }
+Id::Id(const Uid &u, const IdNo i, const Key &k, const AText &aName)
+    : data(new IdData) { uid(u); idno(i); key(k); name(aName); ctor(); }
 
 bool Id::less(const Id &rhs) const
 {
@@ -89,15 +89,26 @@ QString Id::toString() const
     return result;
 }
 
+QVariant Id::toVariant() const
+{
+    QVariant result;
+    QByteArray tBytes;
+    QDataStream tDS(tBytes);
+    tDS << uid() << idno() << key() << name() << var()
+        << parentuid() << childuids() << ctorEms();
+    result.setValue(tBytes);
+    return result;
+}
+
 void Id::clear()
 {
     uid().clear();
     idno(0LL);
-    key().clear();
-    name().clear();
-    var().clear();
-    parentuid().clear();
-    childuids().clear();
+    ptrkey()->clear();
+    ptrname()->clear();
+    ptrvar()->clear();
+    parentuid(Uid());
+    childuids(UidList());
     ctorEms(0LL);
     ctorSeq(0LL);
 }
@@ -116,12 +127,22 @@ void Id::set(const Uid::Version ver)
         break;
     }
 }
-/*
+
+
+void Id::set(const Uid &u, const IdNo i) { uid(u), idno(i); }
+
+void Id::set(const Uid &u, const Key &k) { uid(u), key(k); }
+
+void Id::set(const Uid &u, const AText &aName) { uid(u), name(aName); }
+
+void Id::set(const Uid &u, const IdNo i, const Key &k, const AText &aName)
+{ uid(u), idno(i), key(k), name(aName); }
+
 bool operator <(const Id &lhs, const Id &rhs)
 {
     return lhs.less(rhs);
 }
-*/
+
 QDebug operator << (QDebug debug, const Id &ident)
 {
     debug << "{Ident:" << ident.uid().tail() << ident.idno()
@@ -130,11 +151,3 @@ QDebug operator << (QDebug debug, const Id &ident)
 }
 
 
-void Id::set(const Uid &u, const IdNo i) { uid(u), idno(i); }
-
-void Id::set(const Uid &u, const Key &k) { uid(u), key(k); }
-
-void Id::set(const Uid &u, const QString &n) { uid(u), name(n); }
-
-void Id::set(const Uid &u, const IdNo i, const Key &k, const QString &n)
-{ uid(u), idno(i), key(k), name(n); }
