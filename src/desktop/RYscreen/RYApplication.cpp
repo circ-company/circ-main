@@ -84,18 +84,8 @@ void RYApplication::processFile()
     Application::processFile();
     ASSERT(mpFilesInput);
     WANTDO("mpFilesInput->pop() & popped() signal handler");
-<<<<<<< HEAD
-<<<<<<< HEAD
     Image tImage = mpFilesInput->take();
     if (tImage.notNull())
-=======
-    QImage tQImage = mpFilesInput->take();
-    if ( ! tQImage.isNull())
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-    Image tImage = mpFilesInput->take();
-    if (tImage.notNull())
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
     {
         FNEMIT(taken);
         emit taken(tImage);

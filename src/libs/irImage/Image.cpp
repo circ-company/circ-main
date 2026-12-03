@@ -9,14 +9,7 @@
 Image::QIFormat Image::smQIFormatColor = QImage::Format_Invalid;
 Image::QIFormat Image::smQIFormatGrey  = QImage::Format_Invalid;
 Qt::AspectRatioMode Image::smMode = Qt::IgnoreAspectRatio;
-<<<<<<< HEAD
-<<<<<<< HEAD
 QStringList Image::smFormatNames;
-=======
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-QStringList Image::smFormatNames;
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
 
 Image::Image(const QFileInfo &aFI)
 {
@@ -30,10 +23,6 @@ Image::Image(const QImage &aQImage, const Id &aId)
     set(aQImage), set(aId);
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
 QString Image::toQString() const
 {
     QString result;
@@ -50,11 +39,6 @@ Image::QIFormat Image::format() const
     return result;
 }
 
-<<<<<<< HEAD
-=======
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
 QVariant Image::toVariant() const
 {
     QVariant result;
@@ -100,27 +84,13 @@ bool Image::set(const QImage &aQImage)
     TriBool result;
     QImage tImage;
     if (aQImage.isGrayscale())
-<<<<<<< HEAD
-<<<<<<< HEAD
         tImage = aQImage.convertedTo(baseGreyFormat());
     else
         tImage = aQImage.convertedTo(baseColorFormat());
-=======
-        QImage tImage = aQImage.convertedTo(baseGreyFormat());
-    else
-        QImage tImage = aQImage.convertedTo(baseColorFormat());
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-        tImage = aQImage.convertedTo(baseGreyFormat());
-    else
-        tImage = aQImage.convertedTo(baseColorFormat());
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
     WASSERT(!"done?");
     if ( ! tImage.isNull())
     {
         mQImage = tImage;
-<<<<<<< HEAD
-<<<<<<< HEAD
         result.set(true);
     }
     return bool(result);
@@ -131,22 +101,6 @@ Pixmap Image::pixmap()
     Pixmap result;
     if (notNull())
         result = Pixmap(toQImage());
-=======
-        result.set();
-    }
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-        result.set(true);
-    }
-    return bool(result);
-}
-
-Pixmap Image::pixmap()
-{
-    Pixmap result;
-    if (notNull())
-        result = Pixmap(toQImage());
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
     return result;
 }
 
@@ -175,10 +129,6 @@ QStringList Image::dirEntryFilters()
     return result;
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
 QStringList Image::formatNameList()
 {
     QStringList result;
@@ -249,13 +199,6 @@ Image::QIFormat Image::baseColorFormat()
     return smQIFormatColor ? smQIFormatColor : QImage::Format_ARGB32;
 }
 
-=======
-Image::QIFormat Image::baseColorFormat()
-{
-    return smQIFormatColor ? smQIFormatColor : QImage::Format_ARGB32;
-}
-
->>>>>>> cd11ad7 (Refactor Image & Id.)
 QImage::Format Image::baseGreyFormat()
 {
     return smQIFormatGrey ? smQIFormatGrey : QImage::Format_Grayscale8;

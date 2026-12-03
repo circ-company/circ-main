@@ -24,9 +24,8 @@ public: // ctors
 
 public: // const
     bool isNull() const;
-<<<<<<< HEAD
-<<<<<<< HEAD
     bool notNull() const;
+
     Size size() const;
     SCRect rect() const;
     QIFormat format() const;
@@ -36,23 +35,6 @@ public: // const
     const Uid uid() const;
 
     QString toQString() const;
-=======
-=======
-    bool notNull() const;
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
-    Size size() const;
-    SCRect rect() const;
-    QIFormat format() const;
-    QString formatName() const;
-    FileInfo fileInfo() const;
-    Key fileKey() const;
-<<<<<<< HEAD
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-    const Uid uid() const;
-
-    QString toQString() const;
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
     QImage toQImage() const;
     QVariant toVariant() const;
 
@@ -75,18 +57,9 @@ public: // static
     static QString openFileFilters();
     static Count formatCount();
     static QStringList dirEntryFilters();
-<<<<<<< HEAD
-<<<<<<< HEAD
     static QStringList formatNameList();
     static QStringList formatNames();
     static QString formatName(const QIFormat aQIF);
-=======
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-    static QStringList formatNameList();
-    static QStringList formatNames();
-    static QString formatName(const QIFormat aQIF);
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
 protected: // static
     static Size defaultSize(const Size aSize);
 
@@ -109,14 +82,7 @@ private:
     static Size smDefaultSize;
     static QIFormat smQIFormatColor;
     static QIFormat smQIFormatGrey;
-<<<<<<< HEAD
-<<<<<<< HEAD
     static QStringList smFormatNames;
-=======
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-    static QStringList smFormatNames;
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
     static Qt::AspectRatioMode smMode;
 
 public: // QMetaType
@@ -131,19 +97,9 @@ public: // QMetaType
 Q_DECLARE_METATYPE(Image);
 
 inline bool Image::isNull() const { return mQImage.isNull() || fileInfo().isNull(); }
-<<<<<<< HEAD
-<<<<<<< HEAD
 inline bool Image::notNull() const { return ! isNull(); }
 inline Size Image::size() const { return toQImage().size(); }
 inline QString Image::formatName() const { return formatName(format()); }
-=======
-inline Size Image::size() const { return toQImage().size(); }
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-inline bool Image::notNull() const { return ! isNull(); }
-inline Size Image::size() const { return toQImage().size(); }
-inline QString Image::formatName() const { return formatName(format()); }
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
 inline QImage Image::toQImage() const { return mQImage; }
 inline void Image::set(const Id &aId) { mId = aId; }
 inline FileInfo Image::fileInfo() const { return mFileInfo; }

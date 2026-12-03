@@ -36,10 +36,7 @@ public slots:
     void finish();
 
 signals:
-<<<<<<< HEAD
-=======
     void taken(const Image aImage);
->>>>>>> cd11ad7 (Refactor Image & Id.)
     void finished();
 
 public: // const

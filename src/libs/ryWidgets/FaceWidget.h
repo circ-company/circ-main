@@ -25,14 +25,7 @@ public: // types
         Recon,
         $max
     };
-<<<<<<< HEAD
-<<<<<<< HEAD
     typedef QPair<Uid, State> UidState;
-=======
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-    typedef QPair<Uid, State> UidState;
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
 
 public: // ctors
     FaceWidget(QWidget *parent=nullptr);
@@ -51,14 +44,7 @@ public: // const
 
 
 public: // non-const
-<<<<<<< HEAD
-<<<<<<< HEAD
     void set(const State aState, const Image aImage);
-=======
->>>>>>> cd11ad7 (Refactor Image & Id.)
-=======
-    void set(const State aState, const Image aImage);
->>>>>>> 4e13dff (Refactor FaceWidget & others.)
     void show(const State aState);
     void dummy(const Index ix=-1);
 
