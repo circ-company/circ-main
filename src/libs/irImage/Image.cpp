@@ -2,12 +2,14 @@
 
 #include <QByteArray>
 #include <QDataStream>
+#include <QImage>
 
 #include <Log.h>
 
 Image::QIFormat Image::smQIFormatColor = QImage::Format_Invalid;
 Image::QIFormat Image::smQIFormatGrey  = QImage::Format_Invalid;
 Qt::AspectRatioMode Image::smMode = Qt::IgnoreAspectRatio;
+QStringList Image::smFormatNames;
 
 Image::Image(const QFileInfo &aFI)
 {
@@ -19,6 +21,22 @@ Image::Image(const QImage &aQImage, const Id &aId)
 {
     qRegisterMetaType(QMetaType::fromName("Image"));
     set(aQImage), set(aId);
+}
+
+QString Image::toQString() const
+{
+    QString result;
+    result = QString("Image: size(%1) format(%2) Id(%3)")
+            .arg(size()).arg(format()).arg(id().toString());
+    return result;
+}
+
+Image::QIFormat Image::format() const
+{
+    QIFormat result = QImage::Format_Invalid;
+    if ( ! mQImage.isNull())
+        result = mQImage.format();
+    return result;
 }
 
 QVariant Image::toVariant() const
@@ -43,16 +61,16 @@ bool Image::set(const FileInfo &aFI)
     bool result = false;
     if ( ! aFI.isNull() && aFI.exists() && aFI.isReadable())
     {
-        QImage tImage(aFI.filePath());
-        if ( ! tImage.isNull())
+        QImage tQImage(aFI.filePath());
+        if ( ! tQImage.isNull())
         {
-            tImage.convertTo(baseColorFormat());
-            if ( ! tImage.isNull())
+            tQImage.convertTo(baseColorFormat());
+            if ( ! tQImage.isNull())
             {
                 mFileInfo = aFI;
                 mId.name(mFileInfo.absoluteFilePath());
                 mId.key(mFileInfo.filePath());
-                mQImage = tImage;
+                mQImage = tQImage;
                 result = true;
             }
         }
@@ -66,15 +84,23 @@ bool Image::set(const QImage &aQImage)
     TriBool result;
     QImage tImage;
     if (aQImage.isGrayscale())
-        QImage tImage = aQImage.convertedTo(baseGreyFormat());
+        tImage = aQImage.convertedTo(baseGreyFormat());
     else
-        QImage tImage = aQImage.convertedTo(baseColorFormat());
+        tImage = aQImage.convertedTo(baseColorFormat());
     WASSERT(!"done?");
     if ( ! tImage.isNull())
     {
         mQImage = tImage;
-        result.set();
+        result.set(true);
     }
+    return bool(result);
+}
+
+Pixmap Image::pixmap()
+{
+    Pixmap result;
+    if (notNull())
+        result = Pixmap(toQImage());
     return result;
 }
 
@@ -89,6 +115,11 @@ QString Image::openFileFilters()
     return result;
 }
 
+Count Image::formatCount()
+{
+    return  QImage::NImageFormats;
+}
+
 QStringList Image::dirEntryFilters()
 {
     // TODO ImageIOFormats class, etc.
@@ -96,6 +127,71 @@ QStringList Image::dirEntryFilters()
     result << "*.jpg" << "*.JPG";
     result << "*.png" << "*.PNG";
     return result;
+}
+
+QStringList Image::formatNameList()
+{
+    QStringList result;
+    const QStringList cNames = formatNames();
+    for (Index qif=QImage::Format_Invalid;
+         qif < Index(formatCount());
+         ++qif)
+        result << QString("%1=%2").arg(qif, 2).arg(cNames[qif]);
+    return result;
+}
+
+QStringList Image::formatNames()
+{
+    QStringList result;
+    if (smFormatNames.isEmpty())
+    {
+        smFormatNames.append("Invalid");
+        smFormatNames.append("Mono");
+        smFormatNames.append("MonoLSB");
+        smFormatNames.append("Indexed8");
+        smFormatNames.append("RGB32");
+        smFormatNames.append("ARGB32");
+        smFormatNames.append("ARGB32_Premultiplied");
+        smFormatNames.append("RGB16");
+        smFormatNames.append("ARGB8565_Premultiplied");
+        smFormatNames.append("RGB666");
+        smFormatNames.append("ARGB6666_Premultiplied");
+        smFormatNames.append("RGB555");
+        smFormatNames.append("ARGB8555_Premultiplied");
+        smFormatNames.append("RGB888");
+        smFormatNames.append("RGB444");
+        smFormatNames.append("ARGB4444_Premultiplied");
+        smFormatNames.append("RGBX8888");
+        smFormatNames.append("RGBA8888");
+        smFormatNames.append("RGBA8888_Premultiplied");
+        smFormatNames.append("BGR30");
+        smFormatNames.append("A2BGR30_Premultiplied");
+        smFormatNames.append("RGB30");
+        smFormatNames.append("A2RGB30_Premultiplied");
+        smFormatNames.append("Alpha8");
+        smFormatNames.append("Grayscale8");
+        smFormatNames.append("RGBX64");
+        smFormatNames.append("RGBA64");
+        smFormatNames.append("RGBA64_Premultiplied");
+        smFormatNames.append("Grayscale16");
+        smFormatNames.append("BGR888");
+        smFormatNames.append("RGBX16FPx4");
+        smFormatNames.append("RGBA16FPx4");
+        smFormatNames.append("RGBA16FPx4_Premultiplied");
+        smFormatNames.append("RGBX32FPx4");
+        smFormatNames.append("RGBA32FPx4");
+        smFormatNames.append("RGBA32FPx4_Premultiplied");
+        smFormatNames.append("CMYK8888");
+    }
+    result = smFormatNames;
+    return result;
+}
+
+QString Image::formatName(const QIFormat aQIF)
+{
+    return (aQIF >= 0 && aQIF < formatCount())
+            ? formatNames().at(aQIF)
+            : QString();
 }
 
 Image::QIFormat Image::baseColorFormat()

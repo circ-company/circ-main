@@ -48,10 +48,13 @@ void RYMainWindow::initialize()
     Q_CHECK_PTR(mpFaceGrid);
     taskBar()->initialize();
     faceGrid()->initialize();
-    mRowUidList.fill(Uid(), faceGrid()->gridSize().rows());
-    mRowTripIxList.fill(TripIx(), faceGrid()->gridSize().rows());
+    Uid tMaxUid;
+    tMaxUid.maxify();
+    TripIx tRowTripIx(cols());
+    mRowUidList.fill(tMaxUid, rows());
+    mRowTripIxList.fill(tRowTripIx, rows());
     for (Index row = 0; row < Index(faceGrid()->gridSize().rows()); ++row)
-        mOldestUidMap.insert(row, Uid());
+        mOldestUidMap.insert(row, tMaxUid);
     FNEMIT(initialized);
     FNRTNVOID();
     emit initialized();
@@ -114,8 +117,8 @@ void RYMainWindow::start(const Uid &aUid)
     if (contains(aUid))     clear(aUid);
     Index tRow = makeAvailableRow(aUid);
     WEXPECTGE(tRow, 0);
-    WEXPECTLT(tRow, Index(faceGrid()->gridSize().rows()));
-    if (tRow >= 0 && tRow < Index(faceGrid()->gridSize().rows()))
+    WEXPECTLT(tRow, Index(rows()));
+    if (tRow >= 0 && tRow < Index(rows()))
         faceGrid()->set(aUid, mRowTripIxList[tRow]);
     FNRTNVOID();
 }
@@ -124,8 +127,11 @@ void RYMainWindow::took(const Image &aImage)
 {
     FNENTER();
     FNARG(aImage.size(), QSize);
-    FaceWidget * pFW = new FaceWidget(aImage, this);
-    ASSERT(!"finished"); Q_UNUSED(aImage);
+    #ifndef __clang_analyzer__
+    FaceWidget * pFW = new FaceWidget(aImage, faceGrid());
+    #endif
+    ASSERT(!"done"); Q_UNUSED(pFW);
+
     FNRTNVOID();
 }
 

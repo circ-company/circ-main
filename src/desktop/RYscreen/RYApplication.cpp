@@ -84,10 +84,9 @@ void RYApplication::processFile()
     Application::processFile();
     ASSERT(mpFilesInput);
     WANTDO("mpFilesInput->pop() & popped() signal handler");
-    QImage tQImage = mpFilesInput->take();
-    if ( ! tQImage.isNull())
+    Image tImage = mpFilesInput->take();
+    if (tImage.notNull())
     {
-        Image tImage(tQImage);
         FNEMIT(taken);
         emit taken(tImage);
     }

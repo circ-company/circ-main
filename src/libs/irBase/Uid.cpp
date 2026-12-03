@@ -7,11 +7,9 @@
 #include "KeySeg.h"
 #include "XText.h"
 
-//DWORD smMacAddress24 = 0;
 QDateTime smTimestamp;
 
 Uid::Uid(const bool random) { if (random) randomize(); else nilify(); }
-
 Uid::Uid(const Variant var) { generate(var); }
 Uid::Uid(const Version ver, const QWORD &macOverride, const QDateTime &tstampOverride)
     { generateTimeMac(ver, macOverride, tstampOverride); }
@@ -29,30 +27,6 @@ Uid::Uid(const DWORD segA, const WORD segB, const WORD segC, const WORD segD,
          const QWORD segE48, const Version ver, const Variant var)
     { set(segA, segB, segC, segD, segE48, ver, var); }
 
-#if 0
-TEST_CASE("eirCore/Uid ctors")
-{
-    Uid uidNull;
-    Uid uidRandom(true);
-    Uid uidNil(false);
-    Uid uidRef = Uid::reference();
-
-    CHECK( ! uidNull.isNil());
-    CHECK(uidNull.isNull());
-    CHECK( ! uidRandom.isNil());
-    CHECK(uidNil.isNil());
-    CHECK( ! uidRef.isNil());
-    CHECK( ! uidNil.isNull());
-    CHECK( ! uidRandom.isNull());
-    CHECK( ! uidRef.isNull());
-
-    CHECK(0x01234567 == uidRef.segment(Uid::SegmentA));
-    CHECK(0x89AB == uidRef.segment(Uid::SegmentB));
-    CHECK(0x0DEF == uidRef.segment(Uid::SegmentC));
-    CHECK(0x0123 == uidRef.segment(Uid::SegmentD));
-//    CHECK(0x0000456789ABCDEFUL == uidRef.segment(Uid::SegmentE));
-}
-#endif
 bool Uid::isNull() const
 {
     return scmNullValue == mUnion.data128[0];

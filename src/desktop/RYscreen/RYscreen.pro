@@ -19,7 +19,8 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 LIBS *= -L$$DESTDIR
-LIBS *= -lirBase -lirLog -lirMatGeo -lirqWidgets -lirColor -lirImage
+LIBS *= -lirBase -lirLog -lirMatGeo  -lirColor -lirImage
+LIBS *= -lirqWidgets
 LIBS *= -lryWidgets -lryInput
 
 message(===RYscreen.pro: DESTDIR=$$DESTDIR LIBS=$$LIBS)

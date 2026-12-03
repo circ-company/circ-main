@@ -50,6 +50,8 @@ public: // const
     Size intersected(const Size &rhs) const;
     QSize toQSize() const;
     QSize operator () () const;
+    QString toString() const;
+    operator QString () const;
     bool operator < (const Size &rhs) const;
     Size operator | (const Size &rhs) const;
     Size operator & (const Size &rhs) const;
@@ -88,6 +90,7 @@ inline Count Size::rows() const { return height(); }
 inline Count Size::cols() const { return width(); }
 inline Size Size::reversed() const { return Size(height(), width()); }
 inline QSize Size::operator ()() const { return toQSize(); }
+inline Size::operator QString() const { return toString(); }
 inline bool Size::operator <(const Size &rhs) const { return less(rhs); }
 inline Size Size::operator |(const Size &rhs) const { return unioned(rhs); }
 inline Size Size::operator &(const Size &rhs) const { return intersected(rhs); }

@@ -12,8 +12,8 @@ class QHBoxLayout;
 #include <Types.h>
 class Uid;
 
+#include "ryFaceGrid.h"
 class RYApplication;
-class ryFaceGrid;
 class ryTaskBar;
 class FaceWidget;
 
@@ -48,6 +48,8 @@ signals:
 public: // const
     const Size screenSize() const;
     const Size faceSize() const;
+    Count rows() const;
+    Count cols() const;
     bool contains(const Uid &aUid) const;
     Index row(const Uid &aUid) const;
 
@@ -57,7 +59,7 @@ public: // non-const
 public: // pointers
     QHBoxLayout * layout();
     ryTaskBar * taskBar();
-    ryFaceGrid * faceGrid();
+    ryFaceGrid * faceGrid() const;
 
 private:
     const Size cmScreenSize=Size(1340, 800);
@@ -73,6 +75,8 @@ private:
 
 inline const Size RYMainWindow::screenSize() const  { return cmScreenSize; }
 inline const Size RYMainWindow::faceSize() const { return cmFaceSize; }
+inline Count RYMainWindow::rows() const { return faceGrid()->gridSize().rows(); }
+inline Count RYMainWindow::cols() const { return faceGrid()->gridSize().cols(); }
 inline QHBoxLayout *RYMainWindow::layout() {  Q_CHECK_PTR(mpBoxLayout); return mpBoxLayout; }
 inline ryTaskBar *RYMainWindow::taskBar() {  Q_CHECK_PTR(mpTaskBar); return mpTaskBar; }
-inline ryFaceGrid *RYMainWindow::faceGrid(){ Q_CHECK_PTR(mpFaceGrid); return mpFaceGrid; }
+inline ryFaceGrid *RYMainWindow::faceGrid() const { Q_CHECK_PTR(mpFaceGrid); return mpFaceGrid; }

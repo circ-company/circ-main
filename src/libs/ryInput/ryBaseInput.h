@@ -2,6 +2,7 @@
 
 #include <QObject>
 
+#include <Image.h>
 #include <Size.h>
 #include <Types.h>
 #include <Url.h>
@@ -20,24 +21,23 @@ public slots:
     virtual void initialize() {;}
     virtual void setup() {;}
     virtual void start() {;}
-    virtual void push(const QImage aImage);
+    virtual void push(const Image aImage);
     virtual void pop();
 
 signals:
     void initialized();
     void setuped();
     void started();
-    void pushed(const QImage aImage, const Count aQueueCount);
-    void popped(const QImage aImage, const Count aQueueCount);
-    void taken(const QImage aImage, const Count aQueueCount);
+    void pushed(const Image aImage, const Count aQueueCount);
+    void popped(const Image aImage, const Count aQueueCount);
+    void taken(const Image aImage, const Count aQueueCount);
     void finished();
 
 public: // const
     Size scaleTo() const;
-    QImage::Format colorFormat() const;
 
 public: // non-const
-    virtual QImage take();
+    virtual Image take();
     void scaleTo(const Size sz);
 
 
@@ -48,11 +48,10 @@ public: // pointer
 private:
     const QDir cmDir;
     Size mScaleSize=Size(128);
-    QList<QImage> mImageList;
+    QList<Image> mImageList;
 };
 
 inline Size ryBaseInput::scaleTo() const { return mScaleSize; }
-inline QImage::Format ryBaseInput::colorFormat() const { return QImage::Format_ARGB32; }
 inline void ryBaseInput::scaleTo(const Size sz) { mScaleSize = sz; }
 inline const QDir ryBaseInput::dir() const { return cmDir; }
 

@@ -29,7 +29,7 @@ unix {
 }
 !isEmpty(target.path): INSTALLS += target
 
-LIBS += -L$$DESTDIR -lirCore -lirColor
+LIBS += -L$$DESTDIR -lirCore -lirColor -lirImage
 
 DEPENDPATH += $$PWD/../irCore
 DEPENDPATH += $$PWD/../irColor
