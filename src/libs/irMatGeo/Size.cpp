@@ -111,6 +111,11 @@ QSize Size::toQSize() const
     return QSize(width(), height());
 }
 
+QString Size::toString() const
+{
+    return QString("{Size(R%1,C%2)}").arg(rows()).arg(cols());
+}
+
 Aspect Size::aspect() const
 {
     return Aspect(width(), height());

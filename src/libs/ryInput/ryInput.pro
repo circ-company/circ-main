@@ -20,3 +20,7 @@ unix {
     target.path = /usr/lib
 }
 !isEmpty(target.path): INSTALLS += target
+
+LIBS *= -L$$DESTDIR
+LIBS *= -lirBase -lirImage
+#LIBS *= -lirBase -lirLog -lirMatGeo -lirqWidgets -lirColor -lirImage

@@ -10,15 +10,17 @@
 #include <Size.h>
 #include <Types.h>
 
+QMap<FaceWidget::UidState, Image> FaceWidget::smFaceUidStateImageMap;
+
 FaceWidget::FaceWidget(QWidget *parent)
     : Label(parent)
     , mDummy(false)
 {
     if (mBaseColors.isEmpty())
     {
-        mBaseColors = QList<QColor>() << Qt::blue << Qt::darkBlue << Qt::cyan << Qt::darkCyan
+        mBaseColors = QList<QColor>() << Qt::blue << Qt::cyan << Qt::darkCyan
                                       << QColor(127, 0, 255) << QColor(127, 127, 255)
-                                      << QColor(0, 127, 255);
+                                      << QColor(0, 127, 255) << QColor(127, 255, 255);
         mBaseColor = mBaseColors.first();
     }
 }
@@ -33,11 +35,35 @@ FaceWidget::FaceWidget(const Image &aInputImage,
     show(Scaled);
 }
 
+void FaceWidget::set(const State aState, const Image aImage)
+{
+    FNENTER();
+    FNARG(aState, int);
+    FNARG(aImage.id().toString(), QString);
+    DUMPVAR(aImage.uid().tail());
+    const State cState = validateState(aState);
+    WEXPECTNE($null, cState);
+    WEXPECTIS(aImage.notNull());
+    WEXPECTIS(mImageStateList[cState].isNull());
+    WEXPECTEQ(baseSize(), aImage.size());
+    if ($null != cState && aImage.notNull())
+    {
+        mImageStateList[cState] = aImage;
+        smFaceUidStateImageMap.insert(
+            UidState(aImage.uid(), cState), aImage);
+    }
+    FNRTNVOID();
+}
+
 void FaceWidget::show(const State aState)
 {
     FNENTER();
     FNARG(aState, int);
-
+    const State cState = validateState(aState);
+    WEXPECTNE($null, cState);
+    WEXPECTNOT(mImageStateList[cState].isNull());
+    if ($null != cState && mImageStateList[cState].notNull())
+        Label::setPixmap(mImageStateList[cState].pixmap());
     FNRTNVOID();
 }
 

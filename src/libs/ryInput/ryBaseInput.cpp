@@ -12,13 +12,12 @@ ryBaseInput::ryBaseInput(const QDir &aDir, QObject *parent)
     setObjectName("ryBaseInput:" + dir().path());
 }
 
-void ryBaseInput::push(const QImage aImage)
+void ryBaseInput::push(const Image aImage)
 {
     FNENTER();
-    FNARG(aImage.size(), "QSize");
-    FNARG(aImage.format(), "QImageFormat");
-    mImageList.push_back(aImage.scaled(scaleTo())
-                         .convertedTo(colorFormat()));
+    FNARG(aImage.toQString(), QString);
+    mImageList.push_back(aImage);
+    FNRTNVOID();
 }
 
 void ryBaseInput::pop()
@@ -35,12 +34,13 @@ void ryBaseInput::pop()
         FNEMIT(finished);
         emit finished();
     }
+    FNRTNVOID();
 }
 
-QImage ryBaseInput::take()
+Image ryBaseInput::take()
 {
     FNENTER();
-    QImage result;
+    Image result;
     if ( ! mImageList.isEmpty())
     {
         result = mImageList.takeFirst();
@@ -52,6 +52,7 @@ QImage ryBaseInput::take()
         FNEMIT(finished);
         emit finished();
     }
+    FNRTNVALUE(result.id().toString(), QString);
     return result;
 }
 

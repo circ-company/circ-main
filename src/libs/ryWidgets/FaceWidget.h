@@ -25,6 +25,7 @@ public: // types
         Recon,
         $max
     };
+    typedef QPair<Uid, State> UidState;
 
 public: // ctors
     FaceWidget(QWidget *parent=nullptr);
@@ -43,17 +44,24 @@ public: // const
 
 
 public: // non-const
+    void set(const State aState, const Image aImage);
     void show(const State aState);
     void dummy(const Index ix=-1);
+
+public: // static
+    State validateState(const State aState);
 
 private:
     bool mDummy=false;
     QList<Image> mImageStateList;
     QColor mBaseColor=Qt::blue;
     QList<QColor> mBaseColors;
+    static QMap<UidState, Image> smFaceUidStateImageMap;
 };
 
 inline const Size FaceWidget::baseSize() const { return Size(128); }
 inline QColor FaceWidget::baseColor() const { return mBaseColor; }
 inline bool FaceWidget::isDummy() const { return mDummy; }
 inline bool FaceWidget::notDummy() const { return ! isDummy(); }
+inline FaceWidget::State FaceWidget::validateState(const State aState)
+{ return (aState > $null && aState < $max) ? aState : $null; }
