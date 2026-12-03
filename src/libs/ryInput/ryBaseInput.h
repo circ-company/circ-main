@@ -50,3 +50,12 @@ private:
     Size mScaleSize=Size(128);
     QList<Image> mImageList;
 };
+<<<<<<< HEAD
+=======
+
+inline Size ryBaseInput::scaleTo() const { return mScaleSize; }
+inline void ryBaseInput::scaleTo(const Size sz) { mScaleSize = sz; }
+inline const QDir ryBaseInput::dir() const { return cmDir; }
+
+
+>>>>>>> 4e13dff (Refactor FaceWidget & others.)

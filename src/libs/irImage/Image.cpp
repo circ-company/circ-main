@@ -10,9 +10,13 @@ Image::QIFormat Image::smQIFormatColor = QImage::Format_Invalid;
 Image::QIFormat Image::smQIFormatGrey  = QImage::Format_Invalid;
 Qt::AspectRatioMode Image::smMode = Qt::IgnoreAspectRatio;
 <<<<<<< HEAD
+<<<<<<< HEAD
 QStringList Image::smFormatNames;
 =======
 >>>>>>> cd11ad7 (Refactor Image & Id.)
+=======
+QStringList Image::smFormatNames;
+>>>>>>> 4e13dff (Refactor FaceWidget & others.)
 
 Image::Image(const QFileInfo &aFI)
 {
@@ -27,6 +31,9 @@ Image::Image(const QImage &aQImage, const Id &aId)
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4e13dff (Refactor FaceWidget & others.)
 QString Image::toQString() const
 {
     QString result;
@@ -43,8 +50,11 @@ Image::QIFormat Image::format() const
     return result;
 }
 
+<<<<<<< HEAD
 =======
 >>>>>>> cd11ad7 (Refactor Image & Id.)
+=======
+>>>>>>> 4e13dff (Refactor FaceWidget & others.)
 QVariant Image::toVariant() const
 {
     QVariant result;
@@ -91,6 +101,7 @@ bool Image::set(const QImage &aQImage)
     QImage tImage;
     if (aQImage.isGrayscale())
 <<<<<<< HEAD
+<<<<<<< HEAD
         tImage = aQImage.convertedTo(baseGreyFormat());
     else
         tImage = aQImage.convertedTo(baseColorFormat());
@@ -99,10 +110,16 @@ bool Image::set(const QImage &aQImage)
     else
         QImage tImage = aQImage.convertedTo(baseColorFormat());
 >>>>>>> cd11ad7 (Refactor Image & Id.)
+=======
+        tImage = aQImage.convertedTo(baseGreyFormat());
+    else
+        tImage = aQImage.convertedTo(baseColorFormat());
+>>>>>>> 4e13dff (Refactor FaceWidget & others.)
     WASSERT(!"done?");
     if ( ! tImage.isNull())
     {
         mQImage = tImage;
+<<<<<<< HEAD
 <<<<<<< HEAD
         result.set(true);
     }
@@ -118,6 +135,18 @@ Pixmap Image::pixmap()
         result.set();
     }
 >>>>>>> cd11ad7 (Refactor Image & Id.)
+=======
+        result.set(true);
+    }
+    return bool(result);
+}
+
+Pixmap Image::pixmap()
+{
+    Pixmap result;
+    if (notNull())
+        result = Pixmap(toQImage());
+>>>>>>> 4e13dff (Refactor FaceWidget & others.)
     return result;
 }
 
@@ -147,6 +176,9 @@ QStringList Image::dirEntryFilters()
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4e13dff (Refactor FaceWidget & others.)
 QStringList Image::formatNameList()
 {
     QStringList result;
